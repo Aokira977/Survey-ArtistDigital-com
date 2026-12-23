@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="An independent research initiative by Aokira Research Project to collect insights, experiences, and creative techniques from digital artists." />
+  <meta name="theme-color" content="#2B8CFF" />
+  <title>Digital Artist Research Survey — Aokira Research Project</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Lightweight animated background layer -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+    <span class="bg-orb orb-1"></span>
+    <span class="bg-orb orb-2"></span>
+    <span class="bg-orb orb-3"></span>
+    <span class="bg-shape shape-1"></span>
+    <span class="bg-shape shape-2"></span>
+    <span class="bg-shape shape-3"></span>
+    <span class="bg-shape shape-4"></span>
+    <span class="bg-dot dot-1"></span>
+    <span class="bg-dot dot-2"></span>
+    <span class="bg-dot dot-3"></span>
+    <span class="bg-dot dot-4"></span>
+    <span class="bg-dot dot-5"></span>
+    <span class="bg-dot dot-6"></span>
+    <svg class="bg-lines" viewBox="0 0 1200 800" preserveAspectRatio="none">
+      <path class="line-path line-1" d="M-40,180 C240,80 420,300 720,170 C940,75 1080,210 1260,120" />
+      <path class="line-path line-2" d="M-60,560 C220,420 480,680 790,510 C990,400 1110,540 1280,450" />
+    </svg>
+  </div>
+
+  <!-- Top Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <button type="button" class="brand" id="brandHomeBtn" aria-label="Kembali ke halaman awal">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="10" fill="currentColor" fill-opacity="0.12" />
+            <path d="M11 25L18 9L25 25" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="18" cy="20.5" r="2.2" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Aokira Research</strong>
+          <small>Digital Artist Survey</small>
+        </span>
+      </button>
+
+      <span class="header-badge" id="headerStepBadge">Research Initiative</span>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- ==================== VIEW 1: LANDING ==================== -->
+    <section class="view is-active" id="viewLanding" aria-labelledby="landingTitle">
+      <div class="card hero-card">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Aokira Research Project</span>
+        </div>
+
+        <h1 class="hero-title" id="landingTitle">Digital Artist Research Survey</h1>
+        <p class="hero-subtitle">Understanding the Art, Techniques &amp; Creative Process</p>
+        <p class="hero-desc">
+        <!-- Blue Lock Character Strip -->
+        <div class="char-strip" aria-label="Karakter tema Blue Lock">
+          <figure class="char-card">
+            <img src="https://static.wikia.nocookie.net/bluelock/images/c/c0/Yoichi_Isagi_suit_anime_design.png/revision/latest?cb=20220513125325" alt="Yoichi Isagi" loading="lazy" referrerpolicy="no-referrer" />
+            <figcaption><span>#11</span> ISAGI</figcaption>
+          </figure>
+          <figure class="char-card">
+            <img src="https://static.wikia.nocookie.net/bluelock/images/1/15/Seishiro_Nagi_suit_anime_design.png/revision/latest?cb=20220722111859" alt="Seishiro Nagi" loading="lazy" referrerpolicy="no-referrer" />
+            <figcaption><span>#07</span> NAGI</figcaption>
+          </figure>
+          <figure class="char-card">
+            <img src="https://static.wikia.nocookie.net/universal-warriors/images/5/5d/444142.jpg/revision/latest?cb=20230515095905" alt="Meguru Bachira" loading="lazy" referrerpolicy="no-referrer" />
+            <figcaption><span>#08</span> BACHIRA</figcaption>
+          </figure>
+          <figure class="char-card">
+            <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/b50be682-2063-40e7-8fea-612e88c66c4c/dm3gkcm-f940dfed-93ae-48d0-ba28-9ba45b1d69d7.png/v1/fill/w_746,h_1071/itoshi_rin_blue_lock_premium_anime_design_png_by_coredrift_dm3gkcm-pre.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTgzOCIsInBhdGgiOiIvZi9iNTBiZTY4Mi0yMDYzLTQwZTctOGZlYS02MTJlODhjNjZjNGMvZG0zZ2tjbS1mOTQwZGZlZC05M2FlLTQ4ZDAtYmEyOC05YmE0NWIxZDY5ZDcucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.S6JvmkwOZBCdOjzjk5JmACvuTsPL5gIsBqUQEs7suJA" alt="Rin Itoshi" loading="lazy" referrerpolicy="no-referrer" />
+            <figcaption><span>#01</span> RIN</figcaption>
+          </figure>
+        </div>
+          "An independent research initiative to collect insights, experiences, and creative techniques from digital artists."
+        </p>
+
+        <div class="meta-grid" aria-label="Informasi survei">
+          <div class="meta-item">
+            <span class="meta-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <strong>8–12 menit</strong>
+              <span>Estimasi pengisian</span>
+            </div>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <strong>25 Pertanyaan</strong>
+              <span>6 bagian terstruktur</span>
+            </div>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <strong>Sertifikat Kontribusi</strong>
+              <span>Diproses via email aktif</span>
+            </div>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM5 20a7 7 0 0114 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <strong>Aokira / Firman</strong>
+              <span>Developer &amp; Researcher</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h2>Tujuan Penelitian</h2>
+          <p>
+            Survei ini bertujuan mendokumentasikan pengalaman, pengetahuan teknis, pengaturan tools, dan proses kreatif para digital artist secara nyata. Seluruh data akan dianalisis secara manual oleh penyelenggara untuk memahami pola berkarya dan kebutuhan komunitas digital art.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="startSurveyBtn">
+            <span>Start Survey</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="hero-footnote">
+            Website ini bukan aplikasi menggambar. Hak cipta karya yang dikirim tetap sepenuhnya milik peserta.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: NOTICE ==================== -->
+    <section class="view" id="viewNotice" aria-labelledby="noticeTitle" hidden>
+      <div class="card notice-card">
+        <div class="notice-badge">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9L2.8 17a2 2 0 001.7 3h15a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>NOTE</span>
+        </div>
+
+        <h2 class="section-title" id="noticeTitle">Catatan Penting Sebelum Memulai</h2>
+
+        <blockquote class="notice-quote">
+          "Usahakan jangan menggunakan AI untuk menjawab soal. Gunakanlah AI sebagai pembantu, bukan sebagai pengganti pengalaman, pemikiran, dan pengetahuan pribadi Anda."
+        </blockquote>
+
+        <p class="notice-body">
+          Jawaban yang jujur berdasarkan pengalaman pribadi Anda—meskipun singkat atau tidak sempurna—jauh lebih bermanfaat bagi penelitian ini dibandingkan jawaban otomatis. Kami tidak menilai bagus atau buruknya gaya gambar maupun tingkat kemampuan Anda.
+        </p>
+
+        <ul class="notice-list">
+          <li>Tanda <span class="req-star">*</span> menunjukkan pertanyaan wajib diisi.</li>
+          <li>Jawaban tersimpan sementara di perangkat selama sesi berlangsung.</li>
+          <li>Email aktif hanya digunakan untuk kebutuhan pengiriman sertifikat kontribusi dan komunikasi terkait jika Anda menyetujuinya.</li>
+        </ul>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="noticeBackBtn">Kembali</button>
+          <button type="button" class="btn btn-primary" id="noticeContinueBtn">
+            <span>Saya Mengerti, Mulai Mengisi</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SURVEY ==================== -->
+    <section class="view" id="viewSurvey" aria-label="Formulir Survei Digital Artist" hidden>
+      <!-- Progress Header -->
+      <div class="progress-card">
+        <div class="progress-top">
+          <div>
+            <span class="progress-label" id="progressStepText">Bagian 1 dari 7</span>
+            <h2 class="progress-title" id="progressStepTitle">Profil Artist</h2>
+          </div>
+          <span class="progress-percent" id="progressPercentText">14%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="14" id="progressBarTrack">
+          <div class="progress-fill" id="progressBarFill"></div>
+        </div>
+        <nav class="step-nav" aria-label="Navigasi bagian survei" id="stepNav">
+          <button type="button" class="step-pill is-current" data-step="0" aria-label="Bagian 1: Profil Artist">1</button>
+          <button type="button" class="step-pill" data-step="1" aria-label="Bagian 2: Proses Menggambar">2</button>
+          <button type="button" class="step-pill" data-step="2" aria-label="Bagian 3: Brush dan Tools">3</button>
+          <button type="button" class="step-pill" data-step="3" aria-label="Bagian 4: Warna dan Teknik">4</button>
+          <button type="button" class="step-pill" data-step="4" aria-label="Bagian 5: Ibis Paint X">5</button>
+          <button type="button" class="step-pill" data-step="5" aria-label="Bagian 6: Evaluasi dan Kontribusi">6</button>
+          <button type="button" class="step-pill" data-step="6" aria-label="Persetujuan dan Kirim">✓</button>
+        </nav>
+      </div>
+
+      <form id="surveyForm" novalidate>
+        <!-- ===== BAGIAN 1 — PROFIL ARTIST ===== -->
+        <fieldset class="card step-panel is-active" data-step="0" data-title="Profil Artist">
+          <legend class="sr-only">Bagian 1 — Profil Artist</legend>
+          <div class="panel-head">
+            <span class="part-tag">BAGIAN 1 — PROFIL ARTIST</span>
+            <p class="part-desc">Perkenalkan profil singkat dan latar belakangmu sebagai digital artist.</p>
+          </div>
+
+          <!-- Q1 -->
+          <div class="field-group" data-field="q1_name">
+            <label class="field-label" for="q1_name">
+              <span class="q-num">1.</span> Nama lengkap?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <input type="text" id="q1_name" name="q1_name" class="input-control" placeholder="Masukkan nama lengkap untuk sertifikat" autocomplete="name" required />
+            <p class="field-error" id="err-q1_name" role="alert"></p>
+          </div>
+
+          <!-- Optional Artist Username (tanpa mengubah nomor soal 1-25) -->
+          <div class="field-group" data-field="artist_username">
+            <label class="field-label" for="artist_username">
+              Username / Nama pena artist
+              <span class="opt-badge">Opsional</span>
+            </label>
+            <input type="text" id="artist_username" name="artist_username" class="input-control" placeholder="Contoh: @aokira.art (boleh dikosongkan)" autocomplete="username" />
+          </div>
+
+          <!-- Q2 -->
+          <div class="field-group" data-field="q2_email">
+            <label class="field-label" for="q2_email">
+              <span class="q-num">2.</span> Email aktif untuk sertifikat?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <input type="email" id="q2_email" name="q2_email" class="input-control" placeholder="contoh@email.com" autocomplete="email" inputmode="email" required />
+            <p class="field-hint">Pastikan penulisan email benar agar sertifikat kontribusi dapat dikirim.</p>
+            <p class="field-error" id="err-q2_email" role="alert"></p>
+          </div>
+
+          <!-- Q3 -->
+          <div class="field-group" data-field="q3_experience">
+            <span class="field-label" id="label-q3">
+              <span class="q-num">3.</span> Sudah berapa lama kamu menekuni digital art?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </span>
+            <div class="choice-grid" role="radiogroup" aria-labelledby="label-q3">
+              <label class="choice-item">
+                <input type="radio" name="q3_experience" value="Kurang dari 6 bulan" required />
+                <span class="choice-control radio"></span>
+                <span class="choice-text">Kurang dari 6 bulan</span>
+              </label>
+              <label class="choice-item">
+                <input type="radio" name="q3_experience" value="6 bulan – 1 tahun" />
+                <span class="choice-control radio"></span>
+                <span class="choice-text">6 bulan – 1 tahun</span>
+              </label>
+              <label class="choice-item">
+                <input type="radio" name="q3_experience" value="1 – 2 tahun" />
+                <span class="choice-control radio"></span>
+                <span class="choice-text">1 – 2 tahun</span>
+              </label>
+              <label class="choice-item">
+                <input type="radio" name="q3_experience" value="3 – 5 tahun" />
+                <span class="choice-control radio"></span>
+                <span class="choice-text">3 – 5 tahun</span>
+              </label>
+              <label class="choice-item">
+                <input type="radio" name="q3_experience" value="Lebih dari 5 tahun" />
+                <span class="choice-control radio"></span>
+                <span class="choice-text">Lebih dari 5 tahun</span>
+              </label>
+            </div>
+            <p class="field-error" id="err-q3_experience" role="alert"></p>
+          </div>
+
+          <!-- Q4 -->
+          <div class="field-group" data-field="q4_apps">
+            <span class="field-label" id="label-q4">
+              <span class="q-num">4.</span> Aplikasi menggambar apa yang biasa kamu gunakan?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </span>
+            <p class="field-hint">Boleh memilih lebih dari satu.</p>
+            <div class="choice-grid" role="group" aria-labelledby="label-q4">
+              <label class="choice-item">
+                <input type="checkbox" name="q4_apps" value="Ibis Paint X" />
+                <span class="choice-control checkbox"></span>
+                <span class="choice-text">Ibis Paint X</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="q4_apps" value="MediBang Paint" />
+                <span class="choice-control checkbox"></span>
+                <span class="choice-text">MediBang Paint</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="q4_apps" value="Procreate" />
+                <span class="choice-control checkbox"></span>
+                <span class="choice-text">Procreate</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="q4_apps" value="Clip Studio Paint" />
+                <span class="choice-control checkbox"></span>
+                <span class="choice-text">Clip Studio Paint</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="q4_apps" value="Krita" />
+                <span class="choice-control checkbox"></span>
+                <span class="choice-text">Krita</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="q4_apps" value="Adobe Photoshop" />
+                <span class="choice-control checkbox"></span>
+                <span class="choice-text">Adobe Photoshop</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="q4_apps" value="Infinite Painter" />
+                <span class="choice-control checkbox"></span>
+                <span class="choice-text">Infinite Painter</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="q4_apps" value="Lainnya" id="q4OtherCheck" />
+                <span class="choice-control checkbox"></span>
+                <span class="choice-text">Lainnya</span>
+              </label>
+            </div>
+            <div class="conditional-input" id="q4OtherWrap" hidden>
+              <label class="sr-only" for="q4_apps_other">Sebutkan aplikasi lainnya</label>
+              <input type="text" id="q4_apps_other" name="q4_apps_other" class="input-control" placeholder="Sebutkan aplikasi menggambar lainnya..." />
+            </div>
+            <p class="field-error" id="err-q4_apps" role="alert"></p>
+          </div>
+
+          <!-- Q5 -->
+          <div class="field-group" data-field="q5_genre">
+            <label class="field-label" for="q5_genre">
+              <span class="q-num">5.</span> Genre gambar apa yang paling sering kamu buat?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <select id="q5_genre" name="q5_genre" class="input-control select-control" required>
+              <option value="">-- Pilih genre utama --</option>
+              <option value="Anime / Manga">Anime / Manga</option>
+              <option value="Semi-Realism">Semi-Realism</option>
+              <option value="Realism / Portrait">Realism / Portrait</option>
+              <option value="Chibi / Cute Illustration">Chibi / Cute Illustration</option>
+              <option value="Character Design">Character Design</option>
+              <option value="Concept Art / Fantasy">Concept Art / Fantasy</option>
+              <option value="Background / Environment">Background / Environment</option>
+              <option value="Cartoon / Comic">Cartoon / Comic</option>
+              <option value="Fan Art">Fan Art</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+            <div class="conditional-input" id="q5OtherWrap" hidden>
+              <label class="sr-only" for="q5_genre_other">Sebutkan genre lainnya</label>
+              <input type="text" id="q5_genre_other" name="q5_genre_other" class="input-control" placeholder="Tuliskan genre yang paling sering kamu buat..." />
+            </div>
+            <p class="field-error" id="err-q5_genre" role="alert"></p>
+          </div>
+        </fieldset>
+
+        <!-- ===== BAGIAN 2 — PROSES MENGGAMBAR ===== -->
+        <fieldset class="card step-panel" data-step="1" data-title="Proses Menggambar" hidden>
+          <legend class="sr-only">Bagian 2 — Proses Menggambar</legend>
+          <div class="panel-head">
+            <span class="part-tag">BAGIAN 2 — PROSES MENGGAMBAR</span>
+            <p class="part-desc">Ceritakan alur kerjamu berdasarkan kebiasaan menggambar sehari-hari.</p>
+          </div>
+
+          <div class="field-group" data-field="q6_workflow">
+            <label class="field-label" for="q6_workflow">
+              <span class="q-num">6.</span> Bagaimana tahapan menggambarmu dari awal hingga selesai?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <textarea id="q6_workflow" name="q6_workflow" class="input-control textarea-control" rows="4" placeholder="Contoh: ide/referensi → sketsa kasar → line art → base color → shading → lighting → finishing..." required></textarea>
+            <p class="field-error" id="err-q6_workflow" role="alert"></p>
+          </div>
+
+          <div class="field-group" data-field="q7_concept_sketch">
+            <label class="field-label" for="q7_concept_sketch">
+              <span class="q-num">7.</span> Bagaimana cara menentukan konsep dan membuat sketsa awal?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <textarea id="q7_concept_sketch" name="q7_concept_sketch" class="input-control textarea-control" rows="4" placeholder="Jelaskan cara mencari ide, memilih pose/komposisi, dan membuat sketsa..." required></textarea>
+            <p class="field-error" id="err-q7_concept_sketch" role="alert"></p>
+          </div>
+
+          <div class="field-group" data-field="q8_lineart">
+            <label class="field-label" for="q8_lineart">
+              <span class="q-num">8.</span> Bagaimana cara menghasilkan line art yang rapi?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <textarea id="q8_lineart" name="q8_lineart" class="input-control textarea-control" rows="4" placeholder="Jelaskan teknik tarikan garis, ketebalan line, stabilizer, atau kebiasaan lain..." required></textarea>
+            <p class="field-error" id="err-q8_lineart" role="alert"></p>
+          </div>
+
+          <div class="field-group" data-field="q9_proportion">
+            <label class="field-label" for="q9_proportion">
+              <span class="q-num">9.</span> Bagaimana cara memperbaiki proporsi atau bentuk objek yang salah?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <textarea id="q9_proportion" name="q9_proportion" class="input-control textarea-control" rows="4" placeholder="Contoh: flip canvas, liquify, transform, referensi anatomi, atau istirahat sejenak..." required></textarea>
+            <p class="field-error" id="err-q9_proportion" role="alert"></p>
+          </div>
+
+          <div class="field-group" data-field="q10_difficulty">
+            <label class="field-label" for="q10_difficulty">
+              <span class="q-num">10.</span> Apa kesulitan terbesar yang sering kamu alami ketika menggambar?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <textarea id="q10_difficulty" name="q10_difficulty" class="input-control textarea-control" rows="4" placeholder="Ceritakan tantangan tersulit yang paling sering kamu temui..." required></textarea>
+            <p class="field-error" id="err-q10_difficulty" role="alert"></p>
+          </div>
+        </fieldset>
+
+        <!-- ===== BAGIAN 3 — BRUSH DAN TOOLS ===== -->
+        <fieldset class="card step-panel" data-step="2" data-title="Brush dan Tools" hidden>
+          <legend class="sr-only">Bagian 3 — Brush dan Tools</legend>
+          <div class="panel-head">
+            <span class="part-tag">BAGIAN 3 — BRUSH DAN TOOLS</span>
+            <p class="part-desc">Bagikan pengalamanmu memilih dan mengatur brush saat berkarya.</p>
+          </div>
+
+          <div class="field-group" data-field="q11_brushes">
+            <label class="field-label" for="q11_brushes">
+              <span class="q-num">11.</span> Brush apa yang paling sering kamu gunakan dan apa fungsinya?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <textarea id="q11_brushes" name="q11_brushes" class="input-control textarea-control" rows="4" placeholder="Contoh: Dip Pen (Hard) untuk line art, Airbrush untuk shading lembut, dll." required></textarea>
+            <p class="field-error" id="err-q11_brushes" role="alert"></p>
+          </div>
+
+          <div class="field-group" data-field="q12_brush_params">
+            <label class="field-label" for="q12_brush_params">
+              <span class="q-num">12.</span> Bagaimana menentukan ukuran brush, opacity, dan stabilizer?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <textarea id="q12_brush_params" name="q12_brush_params" class="input-control textarea-control" rows="4" placeholder="Jelaskan patokan ukuran, opacity, dan stabilizer yang biasa kamu pakai..." required></textarea>
+            <p class="field-error" id="err-q12_brush_params" role="alert"></p>
+          </div>
+
+          <div class="field-group" data-field="q13_brush_combo">
+            <label class="field-label" for="q13_brush_combo">
+              <span class="q-num">13.</span> Bagaimana mengombinasikan beberapa brush untuk menghasilkan efek tertentu?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <textarea id="q13_brush_combo" name="q13_brush_combo" class="input-control textarea-control" rows="4" placeholder="Jelaskan kombinasi brush yang pernah atau sering kamu gunakan..." required></textarea>
+            <p class="field-error" id="err-q13_brush_combo" role="alert"></p>
+          </div>
+
+          <div class="field-group" data-field="q14_custom_brush">
+            <span class="field-label" id="label-q14">
+              <span class="q-num">14.</span> Apakah kamu memiliki pengaturan brush khusus? Jika iya, jelaskan.
+              <span class="opt-badge">Opsional</span>
+            </span>
+            <div class="choice-grid choice-inline" role="radiogroup" aria-labelledby="label-q14">
+              <label class="choice-item">
+                <input type="radio" name="q14_has_custom_brush" value="Ya" />
+                <span class="choice-control radio"></span>
+                <span class="choice-text">Ya, ada</span>
+              </label>
+              <label class="choice-item">
+                <input type="radio" name="q14_has_custom_brush" value="Tidak" />
+                <span class="choice-control radio"></span>
+                <span class="choice-text">Tidak / pakai bawaan</span>
+              </label>
+            </div>
+            <div class="conditional-input" id="q14DetailWrap" hidden>
+              <label class="sr-only" for="q14_custom_brush_detail">Penjelasan pengaturan brush khusus</label>
+              <textarea id="q14_custom_brush_detail" name="q14_custom_brush_detail" class="input-control textarea-control" rows="4" placeholder="Jelaskan parameter pengaturan brush khusus milikmu (thickness, fade, jitter, dll.)..."></textarea>
+            </div>
+            <p class="field-error" id="err-q14_custom_brush" role="alert"></p>
+          </div>
+        </fieldset>
+
+        <!-- ===== BAGIAN 4 — WARNA DAN TEKNIK ===== -->
+        <fieldset class="card step-panel" data-step="3" data-title="Warna dan Teknik" hidden>
+          <legend class="sr-only">Bagian 4 — Warna dan Teknik</legend>
+          <div class="panel-head">
+            <span class="part-tag">BAGIAN 4 — WARNA DAN TEKNIK</span>
+            <p class="part-desc">Ceritakan pendekatanmu terhadap warna, pencahayaan, dan tekstur.</p>
+          </div>
+
+          <div class="field-group" data-field="q15_color_combo">
+            <label class="field-label" for="q15_color_combo">
+              <span class="q-num">15.</span> Bagaimana menentukan kombinasi warna yang tepat?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <textarea id="q15_color_combo" name="q15_color_combo" class="input-control textarea-control" rows="4" placeholder="Jelaskan caramu memilih palet warna, kontras, saturasi, atau referensi warna..." required></textarea>
+            <p class="field-error" id="err-q15_color_combo" role="alert"></p>
+          </div>
+
+          <div class="field-group" data-field="q16_light_shadow">
+            <label class="field-label" for="q16_light_shadow">
+              <span class="q-num">16.</span> Bagaimana menentukan arah cahaya dan membuat bayangan?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <textarea id="q16_light_shadow" name="q16_light_shadow" class="input-control textarea-control" rows="4" placeholder="Jelaskan caramu meletakkan sumber cahaya, warna bayangan, highlight, atau rim light..." required></textarea>
+            <p class="field-error" id="err-q16_light_shadow" role="alert"></p>
+          </div>
+
+          <div class="field-group" data-field="q17_texture_detail">
+            <label class="field-label" for="q17_texture_detail">
+              <span class="q-num">17.</span> Bagaimana membuat tekstur dan detail agar objek terlihat lebih realistis?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <textarea id="q17_texture_detail" name="q17_texture_detail" class="input-control textarea-control" rows="4" placeholder="Jelaskan teknik memberi tekstur kulit, kain, logam, rambut, atau efek permukaan lain..." required></textarea>
+            <p class="field-error" id="err-q17_texture_detail" role="alert"></p>
+          </div>
+
+          <div class="field-group" data-field="q18_key_technique">
+            <label class="field-label" for="q18_key_technique">
+              <span class="q-num">18.</span> Teknik apa yang menurutmu paling penting untuk menghasilkan gambar berkualitas?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <textarea id="q18_key_technique" name="q18_key_technique" class="input-control textarea-control" rows="4" placeholder="Tuliskan teknik utama beserta alasannya menurut pengalamanmu..." required></textarea>
+            <p class="field-error" id="err-q18_key_technique" role="alert"></p>
+          </div>
+        </fieldset>
+
+        <!-- ===== BAGIAN 5 — IBIS PAINT X ===== -->
+        <fieldset class="card step-panel" data-step="4" data-title="Ibis Paint X" hidden>
+          <legend class="sr-only">Bagian 5 — Ibis Paint X</legend>
+          <div class="panel-head">
+            <span class="part-tag">BAGIAN 5 — IBIS PAINT X</span>
+            <p class="part-desc">Jika jarang memakai Ibis Paint X, kamu tetap bisa menjawab berdasarkan pengalamanmu atau menuliskan perbandingannya dengan aplikasi lain.</p>
+          </div>
+
+          <div class="field-group" data-field="q19_ibis_features">
+            <span class="field-label" id="label-q19">
+              <span class="q-num">19.</span> Fitur Ibis Paint X apa yang paling sering kamu gunakan?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </span>
+            <p class="field-hint">Boleh memilih lebih dari satu atau tambahkan di kolom catatan.</p>
+            <div class="choice-grid" role="group" aria-labelledby="label-q19">
+              <label class="choice-item">
+                <input type="checkbox" name="q19_ibis_features" value="Stabilizer / Force Fade" />
+                <span class="choice-control checkbox"></span>
+                <span class="choice-text">Stabilizer / Force Fade</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="q19_ibis_features" value="Clipping Mask" />
+                <span class="choice-control checkbox"></span>
+                <span class="choice-text">Clipping Mask</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="q19_ibis_features" value="Alpha Lock" />
+                <span class="choice-control checkbox"></span>
+                <span class="choice-text">Alpha Lock</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="q19_ibis_features" value="Blending Mode" />
+                <span class="choice-control checkbox"></span>
+                <span class="choice-text">Blending Mode</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="q19_ibis_features" value="Liquify / Transform" />
+                <span class="choice-control checkbox"></span>
+                <span class="choice-text">Liquify / Transform</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="q19_ibis_features" value="Filter & Adjustment" />
+                <span class="choice-control checkbox"></span>
+                <span class="choice-text">Filter &amp; Adjustment</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="q19_ibis_features" value="Ruler / Symmetry" />
+                <span class="choice-control checkbox"></span>
+                <span class="choice-text">Ruler / Symmetry</span>
+              </label>
+              <label class="choice-item">
+                <input type="checkbox" name="q19_ibis_features" value="Selection / Magic Wand" />
+                <span class="choice-control checkbox"></span>
+                <span class="choice-text">Selection / Magic Wand</span>
+              </label>
+            </div>
+            <div class="conditional-input is-visible">
+              <label class="sr-only" for="q19_ibis_features_note">Fitur Ibis Paint X lainnya atau penjelasan</label>
+              <textarea id="q19_ibis_features_note" name="q19_ibis_features_note" class="input-control textarea-control" rows="2" placeholder="Tambahkan fitur lain atau keterangan (misal: jika jarang memakai Ibis Paint X)..."></textarea>
+            </div>
+            <p class="field-error" id="err-q19_ibis_features" role="alert"></p>
+          </div>
+
+          <div class="field-group" data-field="q20_layers_blending">
+            <label class="field-label" for="q20_layers_blending">
+              <span class="q-num">20.</span> Bagaimana kamu menggunakan layer, clipping, dan blending mode?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <textarea id="q20_layers_blending" name="q20_layers_blending" class="input-control textarea-control" rows="4" placeholder="Contoh: susunan layer dari bawah ke atas, penggunaan Multiply untuk shadow, Add/Overlay untuk glow..." required></textarea>
+            <p class="field-error" id="err-q20_layers_blending" role="alert"></p>
+          </div>
+
+          <div class="field-group" data-field="q21_helpful_tools">
+            <label class="field-label" for="q21_helpful_tools">
+              <span class="q-num">21.</span> Fitur atau tools apa yang menurutmu paling membantu meningkatkan kualitas gambar?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <textarea id="q21_helpful_tools" name="q21_helpful_tools" class="input-control textarea-control" rows="4" placeholder="Jelaskan fitur/tools terbaik menurut pengalamanmu dan bagaimana efeknya..." required></textarea>
+            <p class="field-error" id="err-q21_helpful_tools" role="alert"></p>
+          </div>
+        </fieldset>
+
+        <!-- ===== BAGIAN 6 — EVALUASI DAN KONTRIBUSI ===== -->
+        <fieldset class="card step-panel" data-step="5" data-title="Evaluasi dan Kontribusi" hidden>
+          <legend class="sr-only">Bagian 6 — Evaluasi dan Kontribusi</legend>
+          <div class="panel-head">
+            <span class="part-tag">BAGIAN 6 — EVALUASI DAN KONTRIBUSI</span>
+            <p class="part-desc">Bagikan refleksi, tips, serta salah satu karya digital art milikmu.</p>
+          </div>
+
+          <div class="field-group" data-field="q22_evaluation">
+            <label class="field-label" for="q22_evaluation">
+              <span class="q-num">22.</span> Bagaimana cara mengevaluasi dan memperbaiki kesalahan pada gambar?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <textarea id="q22_evaluation" name="q22_evaluation" class="input-control textarea-control" rows="4" placeholder="Jelaskan caramu mengecek kekurangan pada karya sebelum selesai..." required></textarea>
+            <p class="field-error" id="err-q22_evaluation" role="alert"></p>
+          </div>
+
+          <div class="field-group" data-field="q23_tips">
+            <label class="field-label" for="q23_tips">
+              <span class="q-num">23.</span> Apa tips atau teknik yang ingin kamu bagikan kepada digital artist lainnya?
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <textarea id="q23_tips" name="q23_tips" class="input-control textarea-control" rows="4" placeholder="Tips praktis yang menurutmu paling berguna untuk sesama artist..." required></textarea>
+            <p class="field-error" id="err-q23_tips" role="alert"></p>
+          </div>
+
+          <!-- Q24: Artwork Upload -->
+          <div class="field-group" data-field="q24_artwork">
+            <label class="field-label" for="q24_artwork">
+              <span class="q-num">24.</span> Kirimkan salah satu hasil karya digital art milikmu.
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <p class="field-hint">Format: JPG, JPEG, PNG, atau WEBP. Maksimal <span id="maxFileSizeLabel">5 MB</span>. Hak cipta karya tetap sepenuhnya milik Anda.</p>
+
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" id="q24_artwork" name="q24_artwork" class="upload-input" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required />
+
+              <div class="upload-empty" id="uploadEmptyState">
+                <span class="upload-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0l-4 4m4-4l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <strong>Pilih atau ketuk untuk mengunggah karya</strong>
+                <span>JPG, JPEG, PNG, WEBP • Maks. 5 MB</span>
+              </div>
+
+              <div class="upload-preview" id="uploadPreviewState" hidden>
+                <div class="preview-media">
+                  <img id="artworkPreviewImg" src="" alt="Preview karya digital art yang dipilih" />
+                </div>
+                <div class="preview-meta">
+                  <strong id="artworkFileName">nama-file.png</strong>
+                  <span id="artworkFileSize">0 KB</span>
+                </div>
+                <div class="preview-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="replaceArtworkBtn">Ganti Gambar</button>
+                  <button type="button" class="btn btn-danger btn-sm" id="removeArtworkBtn">Hapus</button>
+                </div>
+              </div>
+
+              <div class="upload-loading" id="uploadLoadingState" hidden>
+                <span class="spinner" aria-hidden="true"></span>
+                <span>Memproses gambar...</span>
+              </div>
+            </div>
+
+            <p class="copyright-note">
+              Karya Anda tidak akan digunakan untuk pelatihan AI, publikasi, atau distribusi tanpa persetujuan terpisah.
+            </p>
+            <p class="field-error" id="err-q24_artwork" role="alert"></p>
+          </div>
+
+          <!-- Q25: Artwork Process -->
+          <div class="field-group" data-field="q25_artwork_description">
+            <label class="field-label" for="q25_artwork_description">
+              <span class="q-num">25.</span> Jelaskan secara singkat proses dan teknik yang kamu gunakan dalam karya tersebut.
+              <span class="req-badge">Wajib <span class="req-star">*</span></span>
+            </label>
+            <textarea id="q25_artwork_description" name="q25_artwork_description" class="input-control textarea-control" rows="4" placeholder="Ceritakan konsep, aplikasi, brush, warna, pencahayaan, atau lama pengerjaan karya di atas..." required></textarea>
+            <p class="field-error" id="err-q25_artwork_description" role="alert"></p>
+          </div>
+        </fieldset>
+
+        <!-- ===== STEP 7: PERSETUJUAN PESERTA & KIRIM ===== -->
+        <fieldset class="card step-panel" data-step="6" data-title="Persetujuan &amp; Kirim" hidden>
+          <legend class="sr-only">Persetujuan Peserta dan Konfirmasi Pengiriman</legend>
+          <div class="panel-head">
+            <span class="part-tag">PERSETUJUAN PESERTA</span>
+            <p class="part-desc">Satu langkah terakhir sebelum jawaban dan karyamu dikirim ke Aokira Research Project.</p>
+          </div>
+
+          <div class="privacy-box">
+            <h3>Privasi &amp; Tujuan Pengumpulan Data</h3>
+            <p>
+              Data jawaban dan file karya disimpan secara aman dan privat untuk analisis internal penelitian oleh penyelenggara (<strong>Aokira / Firman</strong>). Email aktif hanya digunakan untuk pengiriman sertifikat kontribusi serta tindak lanjut jika Anda mengizinkan. Data peserta tidak ditampilkan ke publik.
+            </p>
+          </div>
+
+          <div class="consent-list">
+            <div class="field-group" data-field="consent_internal">
+              <label class="consent-item">
+                <input type="checkbox" id="consent_internal" name="consent_internal" required />
+                <span class="choice-control checkbox"></span>
+                <span class="consent-copy">
+                  <strong>1. Persetujuan analisis internal penelitian <span class="req-star">*</span></strong>
+                  <small>Saya menyetujui jawaban survei ini digunakan untuk keperluan analisis internal pada Aokira Research Project.</small>
+                </span>
+              </label>
+              <p class="field-error" id="err-consent_internal" role="alert"></p>
+            </div>
+
+            <div class="field-group" data-field="consent_publication">
+              <label class="consent-item">
+                <input type="checkbox" id="consent_publication" name="consent_publication" />
+                <span class="choice-control checkbox"></span>
+                <span class="consent-copy">
+                  <strong>2. Persetujuan publikasi karya <span class="opt-badge">Opsional</span></strong>
+                  <small>Saya mengizinkan karya yang saya kirim ditampilkan sebagai contoh atau referensi dalam laporan/publikasi penelitian dengan tetap mencantumkan kredit saya. <em>(Bukan syarat wajib untuk mendapatkan sertifikat.)</em></small>
+                </span>
+              </label>
+            </div>
+
+            <div class="field-group" data-field="consent_followup">
+              <label class="consent-item">
+                <input type="checkbox" id="consent_followup" name="consent_followup" />
+                <span class="choice-control checkbox"></span>
+                <span class="consent-copy">
+                  <strong>3. Kesediaan dihubungi kembali <span class="opt-badge">Opsional</span></strong>
+                  <small>Saya bersedia dihubungi melalui email jika penyelenggara memerlukan klarifikasi atau wawancara lanjutan terkait penelitian ini.</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="review-summary" id="reviewSummary" aria-live="polite">
+            <div class="review-row"><span>Nama Peserta</span><strong id="reviewName">-</strong></div>
+            <div class="review-row"><span>Email Sertifikat</span><strong id="reviewEmail">-</strong></div>
+            <div class="review-row"><span>Genre Utama</span><strong id="reviewGenre">-</strong></div>
+            <div class="review-row"><span>Karya Diunggah</span><strong id="reviewArtwork">Belum dipilih</strong></div>
+          </div>
+        </fieldset>
+
+        <!-- Form Navigation Bar -->
+        <div class="form-nav-bar">
+          <button type="button" class="btn btn-secondary" id="prevStepBtn">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Previous</span>
+          </button>
+
+          <button type="button" class="btn btn-primary" id="nextStepBtn">
+            <span>Next</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <button type="submit" class="btn btn-primary btn-submit" id="submitSurveyBtn" hidden>
+            <span class="btn-label">Kirim Survei</span>
+            <span class="spinner btn-spinner" hidden aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== VIEW 4: SUCCESS ==================== -->
+    <section class="view" id="viewSuccess" aria-labelledby="successTitle" hidden>
+      <div class="card success-card">
+        <div class="success-icon-wrap" aria-hidden="true">
+          <svg class="success-check" viewBox="0 0 72 72" fill="none">
+            <circle class="check-circle" cx="36" cy="36" r="32" stroke="currentColor" stroke-width="4" />
+            <path class="check-mark" d="M22 37l10 10 19-21" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <h2 class="success-title" id="successTitle">Thank You for Your Contribution!</h2>
+        <p class="success-desc">
+          "Your experience, knowledge, and artwork are valuable contributions to this research. Thank you for being part of the Aokira Research Project."
+        </p>
+
+        <div class="success-summary">
+          <div class="review-row"><span>Status Survei</span><strong class="status-ok" id="successSurveyStatus">Berhasil dikirim</strong></div>
+          <div class="review-row"><span>Nama Peserta</span><strong id="successParticipantName">-</strong></div>
+          <div class="review-row"><span>Email Tujuan</span><strong id="successEmail">-</strong></div>
+          <div class="review-row"><span>Nomor Sertifikat</span><strong id="successCertNumber">Menunggu penerbitan</strong></div>
+          <div class="review-row"><span>Status Sertifikat Email</span><strong class="status-pending" id="successCertStatus">Menunggu pemrosesan</strong></div>
+        </div>
+
+        <p class="success-note" id="successCertNote">
+          Sertifikat kontribusi akan dikirim ke email aktif Anda setelah layanan email backend menyelesaikan pemrosesan.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-secondary" id="backToHomeBtn">Kembali ke Halaman Awal</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Aokira Research Project</strong> · Developer: Aokira / Firman</p>
+    <p>Digital Artist Research Survey · Hak cipta karya tetap milik masing-masing peserta.</p>
+  </footer>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay" hidden aria-live="assertive" aria-busy="true">
+    <div class="loading-box">
+      <span class="spinner spinner-lg" aria-hidden="true"></span>
+      <strong id="loadingTitle">Mengirim survei...</strong>
+      <p id="loadingSubtitle">Mohon tunggu, jangan tutup halaman ini.</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Supabase JS SDK (CDN) + Project Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="supabase.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
